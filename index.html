@@ -78,7 +78,7 @@ canvas{position:fixed;inset:0;z-index:0}.fin{position:relative;z-index:1}
 <script>
 const C=CONFIG,F=C.fotos,$=(s,e=document)=>e.querySelector(s),pal=['--g','--p','--v','--o','--b'];
 const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
-const fmt=d=>d?new Date(d+'T12:00').toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'}):'';
+const fmt=d=>d&&d.length===4?d:d?new Date(d+'T12:00').toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'}):'';
 const ph=f=>`<div class="ph"><img src="${esc(f.src)}" alt="" onerror="this.remove()"></div>`;
 const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',3500)};
 // ---- tiempo juntos ----
